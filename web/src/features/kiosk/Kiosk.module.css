@@ -402,13 +402,13 @@
 .demoAside {
   position: fixed;
   right: 20px;
-  bottom: 56px;
+  bottom: 20px;
   z-index: 100;
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-3);
-  width: 300px;
+  width: 320px;
   overflow: hidden;
   font-size: 13px;
 }
@@ -441,4 +441,34 @@
   justify-content: space-between;
   align-items: center;
   font-size: 13px;
+}
+
+.demoDivider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2px 0;
+}
+
+.demoScanBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.demoInput {
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-family: var(--font);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+.demoInput:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-soft);
 }
