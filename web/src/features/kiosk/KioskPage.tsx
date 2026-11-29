@@ -6,7 +6,9 @@ import {
   WifiOff,
   ArrowRight,
   QrCode,
+  ClipboardPaste,
 } from 'lucide-react';
+import { Button } from '@/features/common/Button';
 import { ThemeToggle } from '@/features/common/ThemeToggle';
 import { CameraScanner } from './CameraScanner';
 import { DemoPanel } from './DemoPanel';
@@ -133,7 +135,7 @@ export function KioskPage() {
     const restore = () => {
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
-        if (!document.activeElement?.closest('button, a')) focus();
+        if (!document.activeElement?.closest('button, a, input:not([tabindex="-1"]), textarea, aside')) focus();
       }, 100);
     };
     focus();
@@ -158,6 +160,21 @@ export function KioskPage() {
       setResult('UNKNOWN');
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function handlePasteAndScan() {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text.trim()) {
+        void submit(text.trim());
+      } else {
+        const manual = window.prompt('Dán mã QR token vào đây:');
+        if (manual?.trim()) void submit(manual.trim());
+      }
+    } catch {
+      const manual = window.prompt('Dán mã QR token vào đây:');
+      if (manual?.trim()) void submit(manual.trim());
     }
   }
 
@@ -298,6 +315,17 @@ export function KioskPage() {
                   <div className={styles.laser} />
                 </div>
 
+                <Button
+                  type="button"
+                  variant="secondary"
+                  small
+                  icon={ClipboardPaste}
+                  onClick={() => void handlePasteAndScan()}
+                  disabled={busy}
+                >
+                  Dán từ Clipboard & Quét
+                </Button>
+
                 <h2 className={styles.actionTitle}>
                   {busy ? 'Đang kiểm tra…' : 'Đưa mã QR vào máy quét'}
                 </h2>
@@ -335,7 +363,7 @@ export function KioskPage() {
         )}
       </section>
 
-      {params.get('demo') === '1' && <DemoPanel status={status} reachable={!!reachable} />}
+      {params.get('demo') === '1' && <DemoPanel status={status} reachable={!!reachable} onScan={submit} />}
 
       {/* K-02 · Lớp phủ toàn màn hình kết quả quét: Biểu tượng + Tiêu đề + Hành động tiếp theo */}
       {result && (

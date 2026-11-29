@@ -65,6 +65,8 @@ export function createGateHandlers(state: MockGateState) {
 
       const direction: 'IN' | 'OUT' = stationId.includes('-OUT-') ? 'OUT' : 'IN';
       const eventId = `0b9d6c1e-${String(eventSeq++).padStart(4, '0')}-4a52-9a0e-7a6c2b1d9e01`;
+      const empMatch = raw.match(/E\d{4}/i);
+      const employeeCode = empMatch ? empMatch[0].toUpperCase() : 'E0001';
 
       // Kiểm tra trạm
       if (!state.status.turnstiles[stationId]) {
@@ -139,7 +141,7 @@ export function createGateHandlers(state: MockGateState) {
           result: 'GATE_FAILED',
           reason: 'GATE_TIMEOUT',
           direction,
-          employeeCode: 'E0012',
+          employeeCode,
           elapsedMs: 850,
           eventId,
         };
@@ -155,7 +157,7 @@ export function createGateHandlers(state: MockGateState) {
       const res: ScanResult = {
         result: 'ACCEPTED',
         direction,
-        employeeCode: 'E0001',
+        employeeCode,
         elapsedMs: 320,
         eventId,
       };
